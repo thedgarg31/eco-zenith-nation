@@ -14,10 +14,10 @@ const Dashboard = () => {
   const currentPoints = user?.coolPoints || 0;
   
   return (
-    <div className="container mx-auto py-8">
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold">Welcome back, {user?.fullName || 'User'}!</h1>
-        <p className="text-muted-foreground">
+    <div className="container mx-auto py-8 px-4">
+      <div className="mb-8 animate-fade-in">
+        <h1 className="text-3xl md:text-4xl font-bold gradient-text">Welcome back, {user?.fullName || 'User'}!</h1>
+        <p className="text-muted-foreground mt-2 text-lg">
           {user?.role === 'admin' 
             ? "Manage the platform and track your team's impact" 
             : "Track your progress and take action for the climate"}
@@ -41,19 +41,19 @@ const Dashboard = () => {
         </div>
       )}
       
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-        <Card>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+        <Card className="transition-smooth hover:shadow-lg hover:scale-105 border-amber-200 dark:border-amber-800 bg-gradient-to-br from-amber-50 to-yellow-50 dark:from-amber-950 dark:to-yellow-950">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Current Level</CardTitle>
-            <Zap className="h-4 w-4 text-muted-foreground" />
+            <Zap className="h-4 w-4 text-amber-600 dark:text-amber-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{user?.level || 1}</div>
+            <div className="text-2xl font-bold text-amber-700 dark:text-amber-300">{user?.level || 1}</div>
             <p className="text-xs text-muted-foreground">Keep going!</p>
           </CardContent>
         </Card>
         
-        <Card>
+        <Card className="transition-smooth hover:shadow-lg hover:scale-105 border-green-200 dark:border-green-800 bg-gradient-to-br from-green-50 to-emerald-50 dark:from-green-950 dark:to-emerald-950">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">Cool Points</CardTitle>
             <div className="h-4 w-4 rounded-full bg-primary/20 flex items-center justify-center">
@@ -61,40 +61,40 @@ const Dashboard = () => {
             </div>
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{currentPoints.toLocaleString()}</div>
+            <div className="text-2xl font-bold text-green-700 dark:text-green-300">{currentPoints.toLocaleString()}</div>
             <p className="text-xs text-muted-foreground">+20% from last month</p>
           </CardContent>
         </Card>
         
-        <Card>
+        <Card className="transition-smooth hover:shadow-lg hover:scale-105 border-blue-200 dark:border-blue-800 bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950 dark:to-cyan-950">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">CO₂ Saved</CardTitle>
-            <Leaf className="h-4 w-4 text-muted-foreground" />
+            <Leaf className="h-4 w-4 text-blue-600 dark:text-blue-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{(user?.totalCo2Saved || 0).toFixed(0)} kg</div>
+            <div className="text-2xl font-bold text-blue-700 dark:text-blue-300">{(user?.totalCo2Saved || 0).toFixed(0)} kg</div>
             <p className="text-xs text-muted-foreground">Great job!</p>
           </CardContent>
         </Card>
         
-        <Card>
+        <Card className="transition-smooth hover:shadow-lg hover:scale-105 border-purple-200 dark:border-purple-800 bg-gradient-to-br from-purple-50 to-pink-50 dark:from-purple-950 dark:to-pink-950">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
             <CardTitle className="text-sm font-medium">This Week</CardTitle>
-            <Target className="h-4 w-4 text-muted-foreground" />
+            <Target className="h-4 w-4 text-purple-600 dark:text-purple-400" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{weeklyProgress}%</div>
+            <div className="text-2xl font-bold text-purple-700 dark:text-purple-300">{weeklyProgress}%</div>
             <Progress value={weeklyProgress} className="mt-2" />
           </CardContent>
         </Card>
       </div>
       
       {/* Energy Management Features */}
-      <div className="mb-8">
-        <h2 className="text-2xl font-bold mb-4 text-green-800">Energy Management</h2>
+      <div className="mb-8 animate-fade-in" style={{ animationDelay: "0.2s" }}>
+        <h2 className="text-2xl font-bold mb-4 gradient-text">Energy Management</h2>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <Link to="/energy">
-            <Card className="hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-blue-50 to-cyan-50 border-blue-200">
+            <Card className="hover:shadow-lg transition-smooth hover:scale-105 cursor-pointer bg-gradient-to-br from-blue-50 to-cyan-50 dark:from-blue-950 dark:to-cyan-950 border-blue-200 dark:border-blue-800">
               <CardHeader>
                 <div className="flex items-center gap-3">
                   <div className="bg-blue-100 p-3 rounded-full">
