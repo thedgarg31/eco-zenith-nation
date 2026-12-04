@@ -1,123 +1,61 @@
-# Welcome to your Lovable project
+<div align="center">
 
-## Project info
+# 🌱 EcoZenith — Carbon Footprint & Sustainability Platform
 
-**URL**: https://lovable.dev/projects/950f3272-b910-4d64-9cac-2db1a8b0bf1b
+**Track your emissions, take on green challenges and compete with your community**
 
-## How can I edit this code?
+![React](https://img.shields.io/badge/React-18-20232A?logo=react&logoColor=61DAFB)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-646CFF?logo=vite&logoColor=white)
+![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?logo=tailwindcss&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?logo=express&logoColor=white)
+![Prisma](https://img.shields.io/badge/Prisma-2D3748?logo=prisma&logoColor=white)
 
-There are several ways of editing your application.
+</div>
 
-**Use Lovable**
+## Features
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/950f3272-b910-4d64-9cac-2db1a8b0bf1b) and start prompting.
+- 🧮 **Carbon calculator** — estimate emissions from daily activities using emission factors
+- ⚡ **Energy dashboard, appliance tracker & simulator** — see where energy goes and what-if savings
+- 🏆 **Challenges, goals, badges & leaderboard** — gamified sustainable actions
+- 💬 **Community forum & eco news**
+- 🏢 **Organisations & admin dashboard** — team-level tracking and reports
+- 🔐 **JWT authentication** with hashed passwords and request validation
 
-Changes made via Lovable will be committed automatically to this repo.
+## Tech stack
 
-**Use your preferred IDE**
+| Layer | Tools |
+|---|---|
+| Frontend | React 18, TypeScript, Vite, Tailwind CSS, shadcn/ui, TanStack Query |
+| Backend | Node.js, Express, express-validator, JWT, bcrypt, Nodemailer |
+| Database | Prisma ORM on SQLite (17 models: users, actions, challenges, offsets, energy usage, badges, posts …) |
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+## Project structure
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
-
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
-npm run dev
+```text
+src/
+  pages/          # Dashboard, CarbonCalculator, EnergyDashboard, ChallengesGoals, Leaderboard, CommunityForum, AdminDashboard …
+  components/     # UI building blocks (shadcn/ui)
+backend/
+  prisma/         # schema.prisma + seed.js
+  src/
+    controllers/  # auth, user, action, challenge, organization
+    routes/       # REST routes incl. admin
+    middleware/   # request validation
 ```
 
-**Edit a file directly in GitHub**
+## Getting started
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
-
-**Use GitHub Codespaces**
-
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
-
-## What technologies are used for this project?
-
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-- Express.js (Backend)
-- PostgreSQL (Database with Prisma ORM)
-
-## Authentication System
-
-This project includes a complete authentication system with:
-
-- User registration and login
-- Role-based access control (user/admin)
-- JWT token authentication
-- Protected routes
-- Admin dashboard for user management
-
-### Default Accounts
-
-- Admin: admin@example.com / admin123
-- User: user@example.com / user123
-
-## Backend Setup
-
-To run the backend server:
-
-```sh
-# Navigate to the backend directory
+```bash
+# Backend (http://localhost:5000)
 cd backend
-
-# Install dependencies
 npm install
-
-# Set up the database (make sure PostgreSQL is running)
 npx prisma migrate dev
-
-# Seed the database
 npm run seed
-
-# Start the backend server
 npm run dev
-```
 
-## Frontend Setup
-
-To run the frontend:
-
-```sh
-# From the root directory
+# Frontend
+cd ..
 npm install
-
-# Start the development server
 npm run dev
 ```
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/950f3272-b910-4d64-9cac-2db1a8b0bf1b) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
